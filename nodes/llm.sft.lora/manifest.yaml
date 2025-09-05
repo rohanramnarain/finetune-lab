@@ -1,0 +1,11 @@
+name: llm.sft.lora
+inputs: [tokenized_ds]
+outputs: [checkpoint, metrics]
+params:
+  lr: {type: number, default: 0.0002, min: 0.000001, max: 1}
+  lora_r: {type: integer, default: 16, enum: [4,8,16,32]}
+  epochs: {type: integer, default: 1, min: 1, max: 10}
+resources:
+  gpu: true
+image: ghcr.io/yourorg/nodes/llm-sft-lora:0.0.1
+YAML
